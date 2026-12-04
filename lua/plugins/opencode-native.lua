@@ -28,7 +28,12 @@ return {
       -- keymap_prefix = '<leader>o',
       -- opencode_executable = 'opencode',
       -- lock_session_to_directory = false,
-      -- program_status = { enabled = true, tmux = false },
+      program_status = {
+        enabled = true,
+        -- With tmux, enable tmux's allow-passthrough option, and enable
+        -- focus-events (for example set -g focus-events on).
+        tmux = vim.env.TMUX ~= nil,
+      },
       -- server = {
       --   url = nil,
       --   port = nil,
