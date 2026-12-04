@@ -14,6 +14,7 @@ return {
     name = 'opencode-native', -- To distinguish from NickvanDyke/opencode.nvim
     enabled = vim.g.agentic_mode_plugin == 'opencode-native',
     event = 'VeryLazy',
+    ---@type OpencodeConfig
     opts = {
       preferred_picker = (
         vim.g.picker_plugin == 'fzf-lua' and "fzf"
@@ -21,17 +22,99 @@ return {
         or vim.g.picker_plugin == 'snacks.picker' and "snacks"
         or vim.g.picker_plugin == "mini.pick" and "mini.pick"
         or "select"),
-      preferred_completion = (
-        vim.g.cmp_plugin == 'blink.cmp' and 'blink'
-        or vim.g.cmp_plugin == 'nvim-cmp' and 'nvim-cmp'
-        or "vim_complete"),
-      -- default_mode = 'build', -- 'build' or 'plan' or any custom configured. @see [OpenCode Agents](https://opencode.ai/docs/modes/)
-
       default_global_keymaps = false,
+      -- default_mode = 'build',
+      -- default_system_prompt = nil,
+      -- keymap_prefix = '<leader>o',
+      -- opencode_executable = 'opencode',
+      -- lock_session_to_directory = false,
+      -- program_status = { enabled = true, tmux = false },
+      -- server = {
+      --   url = nil,
+      --   port = nil,
+      --   timeout = 5,
+      --   retry_delay = 2000,
+      --   health_check_ttl_ms = 5000,
+      --   spawn_command = nil,
+      --   kill_command = nil,
+      --   auto_kill = true,
+      --   path_map = nil,
+      --   reverse_path_map = nil,
+      --   username = nil,
+      --   password = nil,
+      --   password_file = nil,
+      -- },
       keymap = {
+        session_diff = {
+          list = {
+            -- ['<CR>'] = { 'activate', desc = 'Open file or toggle folder' },
+            -- ['gf'] = { 'open_file', desc = 'Open working-tree file in a new tab' },
+            -- ['<Tab>'] = { 'next_file', desc = 'Next file' },
+            -- ['<S-Tab>'] = { 'prev_file', desc = 'Previous file' },
+            -- ['r'] = { 'toggle_range', desc = 'Choose message range', nowait = true },
+            -- ['p'] = { 'toggle_view', desc = 'Toggle diff layout' },
+            -- ['q'] = { 'close', desc = 'Close diff', nowait = true },
+            -- ['g?'] = { 'toggle_help', desc = 'Toggle keymap help' },
+          },
+          messages = {
+            -- ['<CR>'] = { 'activate', desc = 'Review selected range' },
+            -- ['r'] = { 'toggle_range', desc = 'Return to files' },
+            -- ['f'] = { 'mark_from', desc = 'Mark range start' },
+            -- ['t'] = { 'mark_to', desc = 'Mark range end' },
+            -- ['K'] = { 'show_message_preview', desc = 'Preview message' },
+            -- ['<Esc>'] = { 'toggle_range', desc = 'Return to files' },
+            -- ['q'] = { 'toggle_range', desc = 'Return to files', nowait = true },
+            -- ['g?'] = { 'toggle_help', desc = 'Toggle keymap help' },
+          },
+          preview = {
+            -- ['gf'] = { 'open_file', desc = 'Open working-tree file in a new tab' },
+            -- ['<Tab>'] = { 'next_file', desc = 'Next file' },
+            -- ['<S-Tab>'] = { 'prev_file', desc = 'Previous file' },
+            -- ['q'] = { 'close', desc = 'Close diff', nowait = true },
+            -- ['p'] = { 'toggle_view', desc = 'Toggle diff layout' },
+            -- ['g?'] = { 'toggle_help', desc = 'Toggle keymap help' },
+            -- ['c'] = { 'add_comment', mode = { 'n', 'x' },  desc = 'Add or edit review comment', nowait = true  },
+            -- ['dc'] = { 'delete_comment', desc = 'Delete review comment' },
+            -- [']r'] = { 'next_comment', desc = 'Next review comment' },
+            -- ['[r'] = { 'prev_comment', desc = 'Previous review comment' },
+          },
+          comment = {
+            -- ['<CR>'] = { 'submit_comment', mode = 'n', desc = 'Save review comment' },
+            -- ['<C-s>'] = { 'submit_comment', mode = { 'n', 'i' }, desc = 'Save review comment' },
+            -- ['q'] = { 'cancel_comment', desc = 'Cancel review comment', nowait = true },
+            -- ['<Esc>'] = { 'cancel_comment', desc = 'Cancel review comment' },
+          },
+          message_preview = {
+            -- ['q'] = { 'hide_message_preview', desc = 'Close message preview', nowait = true },
+            -- ['<Esc>'] = { 'hide_message_preview', desc = 'Close message preview' },
+            -- ['g?'] = { 'toggle_help', desc = 'Toggle keymap help' },
+          },
+          help = {
+            -- ['g?'] = { 'toggle_help' },
+            -- ['q'] = { 'toggle_help', nowait = true },
+            -- ['<Esc>'] = { 'toggle_help' },
+          },
+        },
         editor = {
-          -- ['<leader>aI'] = false,
-          -- ['<leader>a/'] = false,
+          -- ['<leader>oN'] = { 'open_session_tab', desc = 'Open new Opencode session tab' },
+          -- ['<leader>o<'] = { 'prev_session_tab', desc = 'Previous Opencode session tab' },
+          -- ['<leader>o>'] = { 'next_session_tab', desc = 'Next Opencode session tab' },
+          -- ['<leader>o?'] = { 'select_session_tab', desc = 'Select Opencode session tab' },
+          -- ['<leader>o1'] = { 'select_session_tab', { 1 }, desc = 'Select Opencode session tab 1' },
+          -- ['<leader>o2'] = { 'select_session_tab', { 2 }, desc = 'Select Opencode session tab 2' },
+          -- ['<leader>o3'] = { 'select_session_tab', { 3 }, desc = 'Select Opencode session tab 3' },
+          -- ['<leader>o4'] = { 'select_session_tab', { 4 }, desc = 'Select Opencode session tab 4' },
+          -- ['<leader>o5'] = { 'select_session_tab', { 5 }, desc = 'Select Opencode session tab 5' },
+          -- ['<leader>o6'] = { 'select_session_tab', { 6 }, desc = 'Select Opencode session tab 6' },
+          -- ['<leader>o7'] = { 'select_session_tab', { 7 }, desc = 'Select Opencode session tab 7' },
+          -- ['<leader>o8'] = { 'select_session_tab', { 8 }, desc = 'Select Opencode session tab 8' },
+          -- ['<leader>o9'] = { 'select_session_tab', { 9 }, desc = 'Select Opencode session tab 9' },
+          -- ['<leader>oh'] = { 'select_history', desc = 'Select from history' },
+          -- ['<leader>oQ'] = { 'close_session_tab', desc = 'Close current Opencode session tab' },
+          -- ['<leader>oS'] = { 'navigate_session_tree', { 'child', 'picker' }, desc = 'Select child session' },
+          -- ['<leader>oP'] = { 'navigate_session_tree', { 'parent' }, desc = 'Go to parent session' },
+          -- ['<leader>oB'] = { 'navigate_session_tree', { 'sibling', 'picker' }, desc = 'Select sibling session' },
+          -- ['<leader>oDu'] = { 'copy_server_url', desc = 'Copy server url' },
           ['<leader>a<cr>'] = { 'quick_chat', desc = 'AI/[A]gentic/OpenCode: select [A]gent', mode = { 'n', 'x' } }, -- Open quick chat input with selection context in visual mode or current line context in normal mode
           ['<leader>aA'] = { function() vim.cmd[[ Opencode agent select ]] end, desc = 'AI/[A]gentic/OpenCode: select [A]gent' },
           ['<leader>aC'] = { function() vim.api.nvim_command('edit ~/.config/opencode/opencode.jsonc') end, desc = 'AI/[A]gentic/OpenCode: edit OpenCode [C]onfig' },
@@ -62,6 +145,9 @@ return {
           ['<leader>as'] = { 'select_session', desc = 'AI/[A]gentic/OpenCode: [S]elect OpenCode session', mode = 'n' }, -- Select and load a OpenCode session
           ['<leader>aS'] = { function() vim.cmd[[ Opencode skills ]] end, desc = 'AI/[A]gentic/OpenCode: pick a [S]kill', mode = 'n' }, -- Pick a skill to insert in the input window
           ['<leader>at'] = { 'toggle', desc = 'AI/[A]gentic/OpenCode: [T]oggle OpenCode', mode = 'n' }, -- Open OpenCode. Close if opened
+          -- ['<leader>atr'] = { 'toggle_reasoning_output', desc = 'AI/[A]gentic/OpenCode: [T]oggle [R]easoning output', mode = 'n' },
+          -- ['<leader>att'] = { 'toggle_tool_output', desc = 'AI/[A]gentic/OpenCode: [T]oggle [T]ool output', mode = 'n' },
+          -- ['<leader>atm'] = { 'toggle_max_messages', desc = 'AI/[A]gentic/OpenCode: [T]oggle [M]ax messages', mode = 'n' },
           ['<leader>av'] = { 'configure_variant', desc = 'AI/[A]gentic/OpenCode: configure model [V]ariant', mode = 'n' }, -- Switch model variant for the current model
           ['<leader>aV'] = { 'paste_image', desc = 'AI/[A]gentic/OpenCode: paste image from clipboard', mode = 'n' }, -- Paste image from clipboard into current session
           ['<leader>ax'] = { 'swap_position', desc = 'AI/[A]gentic/OpenCode: e[X]change pane position', mode = 'n' }, -- Swap OpenCode pane left/right
@@ -69,29 +155,19 @@ return {
           ['<leader>aY'] = { 'add_visual_selection_inline', desc = 'AI/[A]gentic/OpenCode: insert/[Y]ank visual selection as inline code block', mode = 'v' }, -- Insert visual selection as inline code block in the input buffer
           ['<leader>az'] = { 'toggle_zoom', desc = 'AI/[A]gentic/OpenCode: [Z]oom OpenCode windows', mode = 'n' }, -- Zoom in/out on the OpenCode windows
         },
-        input_window = {
-          ['#'] = { 'context_items', desc = 'Manage context items', mode = 'i' }, -- Manage context items (current file, selection, diagnostics, mentioned files)
-          ['/'] = { 'slash_commands', desc = 'Slash commands', mode = 'i' }, -- Pick a command to run in the input window
-          ['<C-c>'] = { 'cancel', desc = 'Cancel OpenCode request', mode = 'n' }, -- Cancel OpenCode request while it is running
-          ['<C-d>'] = { 'close', desc = 'Close OpenCode windows', mode = 'n' }, -- Close UI windows
-          ['<C-i>'] = { 'focus_input', desc = 'Focus input window', mode = { 'n', 'i' } }, -- Focus on input window and enter insert mode at the end of the input from the output window
-          ['<cr>'] = { 'submit_input_prompt', desc = 'Submit prompt', mode = 'n' }, -- Submit prompt (normal mode and insert mode)
-          ['<C-s>'] = { 'submit_input_prompt', desc = 'Submit prompt', mode = { 'n', 'i' } }, -- Submit prompt (normal mode and insert mode)
-          ['<M-m>'] = { 'switch_mode', desc = 'Switch mode (build/plan)', mode = 'n' }, -- Switch between modes (build/plan)
-          ['<M-v>'] = { 'paste_image', mode = 'i' }, -- Paste image from clipboard as attachment
-          ['<S-tab>'] = { 'toggle_pane', desc = 'Toggle input/output pane', mode = { 'n', 'i' } }, -- Toggle between input and output panes
-          ['<down>'] = { 'next_prompt_history', desc = 'Next prompt in history', mode = { 'n', 'i' } }, -- Navigate to next prompt in history
-          ['<esc>'] = false,
-          ['<leader>at<cr>'] = { 'toggle', desc = 'AI/[A]gentic/OpenCode: [T]oggle OpenCode', mode = 'n' },
-          ['<leader>att'] = { 'toggle_tool_output', desc = 'AI/[A]gentic/OpenCode: [T]oggle [T]ool Output', mode = 'n' },
-          ['<leader>atr'] = { 'toggle_reasoning_output', desc = 'AI/[A]gentic/OpenCode: [T]oggle [R]easoning Output', mode = 'n' },
-          ['<leader>aV'] = { 'paste_image', desc = 'AI/[A]gentic/OpenCode: paste image from clipboard', mode = 'n' }, -- Paste image from clipboard into current session
-          ['<tab>'] = false,
-          ['<up>'] = { 'prev_prompt_history', desc = 'Previous prompt in history', mode = { 'n', 'i' } }, -- Navigate to previous prompt in history
-          ['@'] = { 'mention', desc = 'Insert mention', mode = 'i' }, -- Insert mention (file/agent)
-          ['~'] = { 'mention_file', desc = 'Mention file', mode = 'i' }, -- Pick a file and add to context. See File Mentions section
-        },
         output_window = {
+          -- ['gg'] = { 'first_message', desc = 'Load history and go to the first message' },
+          -- [']]'] = { 'next_message', desc = 'Go to next message' },
+          -- ['[['] = { 'prev_message', desc = 'Go to previous message' },
+          -- ['gr'] = { 'references', desc = 'Browse code references' },
+          -- ['gf'] = { 'jump_to_file', desc = 'Jump to file at cursor' },
+          -- ['<CR>'] = { 'jump_to_target_at_cursor', desc = 'Jump to target at cursor' },
+          -- ['gd'] = { 'jump_to_target_at_cursor', desc = 'Jump to target at cursor' },
+          -- ['<M-i>'] = { 'toggle_input', mode = { 'n' }, desc = 'Toggle input window' },
+          -- ['<M-r>'] = { 'cycle_variant', mode = { 'n' }, desc = 'Cycle model variants' },
+          -- ['<leader>oS'] = { 'navigate_session_tree', { 'child', 'picker' }, desc = 'Select child session' },
+          -- ['<leader>oP'] = { 'navigate_session_tree', { 'parent' }, desc = 'Go to parent session' },
+          -- ['<leader>oB'] = { 'navigate_session_tree', { 'sibling', 'picker' }, desc = 'Select sibling session' },
           ['<C-c>'] = { 'cancel', desc = 'Cancel OpenCode request', mode = 'n' }, -- Cancel OpenCode request while it is running
           ['<C-d>'] = { 'close', desc = 'Close OpenCode windows', mode = 'n' }, -- Close UI windows
           ['<C-i>'] = { 'focus_input', desc = 'Focus input window', mode = 'n' }, -- Focus on input window and enter insert mode at the end of the input from the output window
@@ -104,8 +180,9 @@ return {
           ['<leader>aO'] = false,
           ['<leader>at'] = false,
           ['<leader>at<cr>'] = { 'toggle', desc = 'AI/[A]gentic/OpenCode: [T]oggle OpenCode', mode = 'n' },
-          ['<leader>att'] = { 'toggle_tool_output', desc = 'AI/[A]gentic/OpenCode: [T]oggle [T]ool Output', mode = 'n' },
-          ['<leader>atr'] = { 'toggle_reasoning_output', desc = 'AI/[A]gentic/OpenCode: [T]oggle [R]easoning Output', mode = 'n' },
+          ['<leader>att'] = { 'toggle_tool_output', desc = 'AI/[A]gentic/OpenCode: [T]oggle [T]ool output', mode = 'n' },
+          ['<leader>atr'] = { 'toggle_reasoning_output', desc = 'AI/[A]gentic/OpenCode: [T]oggle [R]easoning output', mode = 'n' },
+          ['<leader>atm'] = { 'toggle_max_messages', desc = 'AI/[A]gentic/OpenCode: [T]oggle [M]ax messages', mode = 'n' },
           ['<leader>oD'] = false,
           ['<leader>oO'] = false,
           ['<leader>oS'] = false,
@@ -115,84 +192,174 @@ return {
           [']]'] = { 'next_user_message', desc = 'Next user message in conversation', mode = 'n' }, -- Navigate to next user message in the conversation
           ['i'] = false,
         },
-        permission = {
-          accept = 'a', -- Accept permission request once (only available when there is a pending permission request)
-          accept_all = 'A', -- Accept all (for current tool) permission request once (only available when there is a pending permission request)
-          deny = 'd', -- Deny permission request once (only available when there is a pending permission request)
+        tab_strip_window = {
+          -- ['<LeftMouse>'] =   { 'select_session_tab_target', { 'mouse' },  nowait = true, desc = 'Select tab under mouse' },
+          -- ['<2-LeftMouse>'] = { 'select_session_tab_target', { 'mouse' },  nowait = true, desc = 'Select tab under mouse' },
+          -- ['<CR>'] =          { 'select_session_tab_target', { 'cursor' }, nowait = true, desc = 'Select tab under cursor' },
+        },
+        input_window = {
+          -- ['<M-r>'] = { 'cycle_variant', mode = { 'n', 'i' }, desc = 'Cycle model variants' },
+          -- ['<M-i>'] = { 'toggle_input', mode = { 'n', 'i' }, desc = 'Toggle input window' },
+          -- ['gr'] = { 'references', desc = 'Browse code references' },
+          -- ['<leader>oS'] = { 'navigate_session_tree', { 'child', 'picker' }, desc = 'Select child session' },
+          -- ['<leader>oP'] = { 'navigate_session_tree', { 'parent' }, desc = 'Go to parent session' },
+          -- ['<leader>oB'] = { 'navigate_session_tree', { 'sibling', 'picker' }, desc = 'Select sibling session' },
+          ['#'] = { 'context_items', desc = 'Manage context items', mode = 'i' }, -- Manage context items (current file, selection, diagnostics, mentioned files)
+          ['/'] = { 'slash_commands', desc = 'Slash commands', mode = 'i' }, -- Pick a command to run in the input window
+          ['<C-c>'] = { 'cancel', desc = 'Cancel OpenCode request', mode = 'n' }, -- Cancel OpenCode request while it is running
+          ['<C-d>'] = { 'close', desc = 'Close OpenCode windows', mode = 'n' }, -- Close UI windows
+          ['<C-i>'] = { 'focus_input', desc = 'Focus input window', mode = { 'n', 'i' } }, -- Focus on input window and enter insert mode at the end of the input from the output window
+          ['<cr>'] = { 'submit_input_prompt', desc = 'Submit prompt', mode = 'n' }, -- Submit prompt (normal mode and insert mode)
+          ['<C-s>'] = { 'submit_input_prompt', desc = 'Submit prompt', mode = { 'n', 'i' } }, -- Submit prompt (normal mode and insert mode)
+          ['<M-m>'] = { 'switch_mode', desc = 'Switch mode (build/plan)', mode = 'n' }, -- Switch between modes (build/plan)
+          ['<M-v>'] = { 'paste_image', mode = 'i' }, -- Paste image from clipboard as attachment
+          ['<S-tab>'] = { 'toggle_pane', desc = 'Toggle input/output pane', mode = { 'n', 'i' } }, -- Toggle between input and output panes
+          ['<down>'] = { 'next_prompt_history', desc = 'Next prompt in history', mode = { 'n', 'i' } }, -- Navigate to next prompt in history
+          ['<esc>'] = false,
+          ['<leader>aDm'] = { 'debug_message', desc = 'AI/[A]gentic/OpenCode: [D]ebug [M]essage', mode = 'n' }, -- Open raw message in new buffer for debugging
+          ['<leader>aDo'] = { 'debug_output', desc = 'AI/[A]gentic/OpenCode: [D]ebug [O]utput', mode = 'n' }, -- Open raw output in new buffer for debugging
+          ['<leader>aDs'] = { 'debug_session', desc = 'AI/[A]gentic/OpenCode: [D]ebug [S]ession', mode = 'n' }, -- Open raw session in new buffer for debugging
+          ['<leader>at<cr>'] = { 'toggle', desc = 'AI/[A]gentic/OpenCode: [T]oggle OpenCode', mode = 'n' },
+          ['<leader>att'] = { 'toggle_tool_output', desc = 'AI/[A]gentic/OpenCode: [T]oggle [T]ool output', mode = 'n' },
+          ['<leader>atr'] = { 'toggle_reasoning_output', desc = 'AI/[A]gentic/OpenCode: [T]oggle [R]easoning output', mode = 'n' },
+          ['<leader>atm'] = { 'toggle_max_messages', desc = 'AI/[A]gentic/OpenCode: [T]oggle [M]ax messages', mode = 'n' },
+          ['<leader>aV'] = { 'paste_image', desc = 'AI/[A]gentic/OpenCode: paste image from clipboard', mode = 'n' }, -- Paste image from clipboard into current session
+          ['<tab>'] = false,
+          ['<up>'] = { 'prev_prompt_history', desc = 'Previous prompt in history', mode = { 'n', 'i' } }, -- Navigate to previous prompt in history
+          ['@'] = { 'mention', desc = 'Insert mention', mode = 'i' }, -- Insert mention (file/agent)
+          ['~'] = { 'mention_file', desc = 'Mention file', mode = 'i' }, -- Pick a file and add to context. See File Mentions section
         },
         session_picker = {
-          rename_session = { '<C-r>' }, -- Rename selected session in the session picker
-          delete_session = { '<C-d>' }, -- Delete selected session in the session picker
-          new_session = { '<C-n>' }, -- Create and switch to a new session in the session picker
+          rename_session = { '<C-r>', desc = 'Rename selected session' },
+          delete_session = { '<C-d>', desc = 'Delete selected sessions' },
+          new_session = { '<C-s>', desc = 'Create a new session' },
+          open_in_tab = { '<C-t>', desc = 'Open selected session in a new panel tab' },
+          fork_session = { '<C-f>', desc = 'Fork selected session' },
+          toggle_scope = { '<C-g>', desc = 'Toggle between project/global scope' },
+        },
+        session_tab_picker = {
+          -- new_tab = { '<C-s>', desc = 'Create a new panel tab' },
+          -- close_tab = { '<C-d>', desc = 'Close selected panel tab' },
         },
         timeline_picker = {
-          undo = { '<C-u>', mode = { 'i', 'n' } }, -- Undo to selected message in timeline picker
-          fork = { '<C-f>', mode = { 'i', 'n' } }, -- Fork from selected message in timeline picker
+          undo = { '<C-u>', mode = { 'i', 'n' }, desc = 'Undo to selected message' },
+          fork = { '<C-f>', mode = { 'i', 'n' }, desc = 'Fork from selected message' },
         },
         history_picker = {
-          delete_entry = { '<C-d>', mode = { 'i', 'n' } }, -- Delete selected entry in the history picker
-          clear_all = { '<C-X>', mode = { 'i', 'n' } }, -- Clear all entries in the history picker
+          delete_entry = { '<C-d>', mode = { 'i', 'n' }, desc = 'Delete selected history entries' },
+          clear_all = { '<C-X>', mode = { 'i', 'n' }, desc = 'Clear all history entries' },
         },
         model_picker = {
-          toggle_favorite = { '<C-f>', mode = { 'i', 'n' } },
+          toggle_favorite = { '<C-f>', mode = { 'i', 'n' }, desc = 'Toggle model favorite' },
         },
         mcp_picker = {
-          toggle_connection = { '<C-t>', mode = { 'i', 'n' } }, -- Toggle MCP server connection in the MCP picker
+          toggle_connection = { '<C-t>', mode = { 'i', 'n' }, desc = 'Toggle MCP server connection' },
+        },
+        quick_chat = {
+          -- cancel = { '<C-c>', mode = { 'i', 'n' }, desc = 'Cancel active quick chat requests' },
         },
       },
-
       ui = {
-        -- enable_treesitter_markdown = true, -- Use Treesitter for markdown rendering in the output window (default: true).
-        -- position = 'right', -- 'right' (default), 'left' or 'current'. Position of the UI split. 'current' uses the current window for the output.
-        -- input_position = 'bottom', -- 'bottom' (default) or 'top'. Position of the input window
-        -- window_width = 0.40, -- Width as percentage of editor width
+        -- enable_treesitter_markdown = true,
+        -- position = 'right',
+        -- input_position = 'bottom',
+        -- window_width = 0.40,
         zoom_width = 1.0, -- Zoom width as percentage of editor width
-        -- display_model = true, -- Display model name on top winbar
-        -- display_context_size = true, -- Display context size in the footer
-        -- display_cost = true, -- Display cost in the footer
-        -- window_highlight = 'Normal:OpencodeBackground,FloatBorder:OpencodeBorder', -- Highlight group for the opencode window
-        -- persist_state = true, -- Keep buffers when toggling/closing UI so window state restores quickly
-        -- icons = {
-        --   preset = 'nerdfonts', -- 'nerdfonts' | 'text'. Choose UI icon style (default: 'nerdfonts')
-        --   overrides = {}, -- Optional per-key overrides, see section below
+        -- float = {
+        --   width = 0.95,
+        --   height = 0.9,
+        --   row = nil,
+        --   col = nil,
+        --   border = 'rounded',
+        --   gap = 1,
+        --   zindex = 40,
+        --   opts = {
+        --     winblend = 0,
+        --   },
         -- },
-        questions = {
-          -- use_vim_ui_select = false, -- If true, render questions/prompts with vim.ui.select instead of showing them inline in the output buffer.
-        },
+        -- picker_width = 100,
+        -- display_model = true,
+        -- display_context_size = true,
+        -- display_cost = true,
+        -- hide_single_tab = true,
+        -- notify_on_background_prompt = true,
+        -- window_highlight = 'Normal:OpencodeBackground,FloatBorder:OpencodeBorder',
+        -- persist_state = true,
+        -- restore_tabs_on_startup = true,
+        -- icons = {
+        --   preset = 'nerdfonts',
+        --   overrides = {},
+        -- },
+        -- loading_animation = {
+        --   frames = { '⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏' },
+        -- },
         output = {
-          -- filetype = 'opencode_output', -- Filetype assigned to the output buffer (default: 'opencode_output')
-          --  compact_assistant_headers = false, -- 'full' (default), 'minimal' (compact if same mode), or 'hidden' (no headers for assistant)
-          tools = {
-            -- show_output = true, -- Show tools output [diffs, cmd output, etc.] (default: true)
-            -- show_reasoning_output = true, -- Show reasoning/thinking steps output (default: true)
-            use_folds = false, -- Use folds for tool output (default: true)
-            -- folding_threshold = 5, -- Number of lines to show before folding when show_output is true (default: 5)
-          },
-          -- rendering = {
-          --   markdown_debounce_ms = 250, -- Debounce time for markdown rendering on new data (default: 250ms)
-          --   on_data_rendered = nil, -- Called when new data is rendered; set to false to disable default RenderMarkdown/Markview behavior
+          -- filetype = 'opencode_output',
+          -- time_format = nil,
+          -- compact_assistant_headers = false,
+          -- actions = {
+          --   open_in_new_tab = false,
           -- },
-          -- max_messages = nil, -- Max number of messages to keep in the output buffer; older messages will be removed as new ones arrive (default: nil, which means no limit)
+          -- rendering = {
+          --   markdown_debounce_ms = 250,
+          --   on_data_rendered = nil,
+          --   markdown_on_idle = false,
+          --   -- If set to a number, markdown rendering will be deferred while
+          --   -- `state.user_message_count[session_id]` is greater than this value.
+          --   -- If `nil`, the existing behavior is used (defer while > 0).
+          --   markdown_on_idle_threshold = nil,
+          --   event_throttle_ms = 40,
+          --   event_collapsing = true,
+          -- },
+          tools = {
+            -- show_output = true,
+            -- show_reasoning_output = true,
+            use_folds = false,
+            -- fold_exclude = { { server = 'sequential-thinking', tool = 'sequentialthinking' } },
+            -- -- Reduced default threshold to make small tool outputs foldable by default.
+            -- -- Users can override this in their config if they prefer the previous value.
+            -- folding_threshold = 25,
+            -- -- Keep trailing content visible while a folded tool or reasoning part streams; 0 disables.
+            -- streaming_preview_lines = 1,
+          },
+          -- max_messages = nil,
+          -- always_scroll_to_bottom = false,
+        },
+        questions = {
+          -- use_vim_ui_select = false, -- If true, render questions with vim.ui.select instead of in the output buffer
+          -- inline_other_input = true, -- If true, show an inline floating input for "Other" instead of cmdline prompt
         },
         input = {
-          -- min_height = 0.10, -- min height of prompt input as percentage of window height
-          -- max_height = 0.25, -- max height of prompt input as percentage of window height
+          -- min_height = 0.10,
+          -- max_height = 0.25,
           text = {
-            wrap = true, -- Wraps text inside input window
+            wrap = true,
           },
-          -- auto_hide = false, -- Auto-hide input window when prompt is submitted or focus switches to output window
+          -- -- Auto-hide input window when prompt is submitted or focus switches to output window
+          -- auto_hide = false,
+          -- -- Window-local options applied to the input window.
+          -- -- Any valid Neovim window option can be added here.
+          -- -- Users can override these and add any extra option, e.g.:
+          -- --   win_options = { signcolumn = 'no', cursorline = true, conceallevel = 2 }
+          -- win_options = {
+          --   signcolumn = 'yes',
+          --   cursorline = false,
+          --   number = false,
+          --   relativenumber = false,
+          -- },
         },
         -- picker = {
-        --   snacks_layout = nil -- `layout` opts to pass to Snacks.picker.pick({ layout = ... })
+        --   snacks_layout = nil,
         -- },
         -- completion = {
         --   file_sources = {
         --     enabled = true,
-        --     preferred_cli_tool = 'server', -- 'fd','fdfind','rg','git','server' if nil, it will use the best available tool, 'server' uses OpenCode cli to get file list (works cross platform) and supports folders
+        --     preferred_cli_tool = 'server',
         --     ignore_patterns = {
         --       '^%.git/',
         --       '^%.svn/',
         --       '^%.hg/',
+        --       '^%.jj/',
         --       'node_modules/',
         --       '%.pyc$',
         --       '%.o$',
@@ -216,24 +383,25 @@ return {
         --       '%.cache$',
         --     },
         --     max_files = 10,
-        --     max_display_length = 50, -- Maximum length for file path display in completion, truncates from left with "..."
+        --     max_display_length = 50,
         --   },
         -- },
       },
       -- context = {
-      --   enabled = true, -- Enable automatic context capturing
+      --   enabled = true,
       --   cursor_data = {
-      --     enabled = false, -- Include cursor position and line content in the context
+      --     enabled = false,
       --     context_lines = 5, -- Number of lines before and after cursor to include in context
       --   },
       --   diagnostics = {
-      --     info = false, -- Include diagnostics info in the context (default to false)
-      --     warning = true, -- Include diagnostics warnings in the context
-      --     error = true, -- Include diagnostics errors in the context
-      --     only_closest = false, -- If true, only diagnostics for cursor/selection
+      --     enabled = true,
+      --     info = false,
+      --     warning = true,
+      --     error = true,
+      --     only_closest = true, -- Only diagnostics for cursor/selection; disable to include the whole buffer
       --   },
       --   current_file = {
-      --     enabled = true, -- Include current file path and content in the context
+      --     enabled = true,
       --     show_full_path = true,
       --   },
       --   files = {
@@ -241,7 +409,13 @@ return {
       --     show_full_path = true,
       --   },
       --   selection = {
-      --     enabled = true, -- Include selected text in the context
+      --     enabled = true,
+      --   },
+      --   review_comments = {
+      --     enabled = true,
+      --   },
+      --   agents = {
+      --     enabled = true,
       --   },
       --   buffer = {
       --     enabled = false, -- Disable entire buffer context by default, only used in quick chat
@@ -249,6 +423,9 @@ return {
       --   git_diff = {
       --     enabled = false,
       --   },
+      --   -- Clipboard backend for image paste: 'auto' (OS/WSL detection), 'wayland' (wl-paste),
+      --   -- 'x11' (xclip), 'windows' (powershell.exe, slow) or 'macos' (osascript)
+      --   clipboard_image_provider = 'auto',
       -- },
       logging = {
         enabled = false,
@@ -256,29 +433,33 @@ return {
         outfile = nil,
       },
       -- debug = {
-      --   enabled = false, -- Enable debug messages in the output window
+      --   enabled = false,
       --   capture_streamed_events = false,
       --   show_ids = true,
+      --   highlight_changed_lines = false,
+      --   highlight_changed_lines_timeout_ms = 120,
       --   quick_chat = {
-      --     keep_session = false, -- Keep quick_chat sessions for inspection, this can pollute your sessions list
+      --     keep_session = false,
       --     set_active_session = false,
       --   },
       -- },
-      -- prompt_guard = nil, -- Optional function that returns boolean to control when prompts can be sent (see Prompt Guard section)
-
-      -- User Hooks for custom behavior at certain events
+      -- prompt_guard = nil,
+      -- child_readonly = true,
+      -- snapshot_path = nil,
       -- hooks = {
-      --   on_file_edited = nil, -- Called after a file is edited by OpenCode.
-      --   on_session_loaded = nil, -- Called after a session is loaded.
-      --   on_done_thinking = nil, -- Called when OpenCode finishes thinking (all jobs complete).
-      --   on_permission_requested = nil, -- Called when a permission request is issued.
+      --   on_file_edited = nil,
+      --   on_session_loaded = nil,
+      --   on_done_thinking = nil,
+      --   on_permission_requested = nil,
+      --   on_question_asked = nil,
+      --   on_topbar_render = nil,
+      --   on_footer_render = nil,
       -- },
       -- quick_chat = {
-      --   default_model = nil,   -- works better with a fast model like gpt-4.1
-      --   default_agent = nil, -- Uses the current mode when nil
-      --   instructions = nil, -- Use built-in instructions if nil
+      --   default_model = nil,
+      --   default_agent = nil,
+      --   instructions = nil, -- Use instructions prompt by default
       -- },
-
     },
     config = function(_, opts)
 

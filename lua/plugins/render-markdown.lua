@@ -8,7 +8,7 @@ return {
     lazy = true, -- On-demand only
     ft = jst_md.markdown_filetypes_per_plugin['render-markdown'] or {},
     opts = {
-      anti_conceal = { enabled = false },
+      anti_conceal = { enabled = false }, -- For opencode-native
       file_types = jst_md.markdown_filetypes_per_plugin['render-markdown'] or {},
     },
   },
