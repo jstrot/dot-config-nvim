@@ -1,9 +1,24 @@
 -- https://github.com/Saghen/blink.cmp
+local blink_version =
+  (vim.fn.has('nvim-0.12.0') == 1 and 2)
+  or (vim.fn.has('nvim-0.10.0') == 1 and 1)
+  or nil
+blink_version = 1
+
 return {
   {
     'Saghen/blink.cmp',
-    enabled = vim.fn.has('nvim-0.10.0') == 1 and vim.g.cmp_plugin == 'blink.cmp',
-    version = '1.*',
+    enabled = blink_version ~= nil,
+    version = (blink_version == 1 and '1.*') or nil,
+    build =
+      (blink_version == 2 and
+      function()
+        -- build the fuzzy matcher, optionally add a timeout to `pwait(timeout_ms)`
+        -- you can use `gb` in `:Lazy` to rebuild the plugin as needed
+        require('blink.cmp').build():pwait()
+      end)
+      or false,
+
     dependencies = {
       -- 'rafamadriz/friendly-snippets', -- optional: provides snippets for the snippet source
       'L3MON4D3/LuaSnip',
@@ -30,7 +45,6 @@ return {
 
       -- Default list of enabled providers defined so that you can extend it
       -- elsewhere in your config, without redefining it, due to `opts_extend`
-      -- https://cmp.saghen.dev/configuration/reference.html#sources
       sources = {
         default = {
           -- 'avante',
@@ -44,13 +58,13 @@ return {
         },
         providers = {
           lazydev = { module = 'lazydev.integrations.blink', score_offset = 100 },
-          ['blink-cmp-avante'] = {
+          ['blink-cmp-avante'] = vim.g.agentic_mode_plugin == 'avante' and {
             module = 'blink-cmp-avante',
             name = 'Avante',
             opts = {
               -- options for blink-cmp-avante
             },
-          },
+          } or nil,
         },
       },
 
@@ -58,7 +72,6 @@ return {
         enabled = false, -- I've never had a good experience with fuzzy completion on the Neovim cmdline
       },
 
-      -- https://cmp.saghen.dev/configuration/reference.html#snippets
       snippets = {
         preset = 'luasnip' -- 'default', 'luasnip', 'mini_snippets'
       },
@@ -74,13 +87,10 @@ return {
         end
       end,
 
-      -- https://cmp.saghen.dev/configuration/reference.html#completion
       completion = {
 
-        -- https://cmp.saghen.dev/configuration/reference.html#completion-menu
         menu = {
 
-          -- https://cmp.saghen.dev/configuration/reference.html#completion-menu-draw
           draw = {
             columns = {
               { 'kind_icon', },
@@ -91,7 +101,6 @@ return {
 
         },
 
-        -- https://cmp.saghen.dev/configuration/reference.html#completion
         documentation = {
           auto_show = true,
 
@@ -99,22 +108,18 @@ return {
           update_delay_ms = 100,    -- default is 50ms
         },
 
-        -- https://cmp.saghen.dev/configuration/reference.html#completion-ghost-text
         ghost_text = {
           -- enabled = true, -- Do not enable if other completion agents, like Copilot, use ghost text.
         },
 
       },
 
-      -- Experimental! https://cmp.saghen.dev/configuration/reference.html#signature
-      signature = {
-        -- enabled = true,
-      },
-
     },
 
-    -- https://cmp.saghen.dev/configuration/reference.html#fuzzy
-    fuzzy = { implementation = "prefer_rust_with_warning" },
+    fuzzy = {
+      -- If cargo isn't available to build the Rust fuzzy matcher, silently fallback to Lua
+      implementation = "prefer_rust",
+    },
 
     opts_extend = { "sources.default" }
   },
