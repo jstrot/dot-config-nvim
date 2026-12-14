@@ -14,6 +14,8 @@ return {
       { '<Leader>a]',  icon='', group = 'AI/[A]gentic: navigate forward' },
       { '<Leader>a[',  icon='', group = 'AI/[A]gentic: navigate backward' },
       { '<Leader>ar',  icon='󰕌', group = 'AI/[A]gentic: [R]evert' },
+      { '<Leader>at',  icon='', group = 'AI/[A]gentic: [T]oggle' },
+      { '<Leader>aT',  icon='󰓩', group = 'AI/[A]gentic: [T]ab' },
       { '<Leader>ap',  icon='󰌾', group = 'AI/[A]gentic: [P]ermission' },
       { '<Leader>cc',  icon='󱜸', group = 'AI/[C]hat: [C]hat', mode = { "n", "v" } },
       { '<Leader>ccp', icon='󰭺', group = 'AI/[C]hat: [C]hat [P]rompt' },

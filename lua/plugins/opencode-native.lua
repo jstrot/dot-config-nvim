@@ -101,21 +101,22 @@ return {
           },
         },
         editor = {
-          -- ['<leader>oN'] = { 'open_session_tab', desc = 'Open new Opencode session tab' },
-          -- ['<leader>o<'] = { 'prev_session_tab', desc = 'Previous Opencode session tab' },
-          -- ['<leader>o>'] = { 'next_session_tab', desc = 'Next Opencode session tab' },
-          -- ['<leader>o?'] = { 'select_session_tab', desc = 'Select Opencode session tab' },
-          -- ['<leader>o1'] = { 'select_session_tab', { 1 }, desc = 'Select Opencode session tab 1' },
-          -- ['<leader>o2'] = { 'select_session_tab', { 2 }, desc = 'Select Opencode session tab 2' },
-          -- ['<leader>o3'] = { 'select_session_tab', { 3 }, desc = 'Select Opencode session tab 3' },
-          -- ['<leader>o4'] = { 'select_session_tab', { 4 }, desc = 'Select Opencode session tab 4' },
-          -- ['<leader>o5'] = { 'select_session_tab', { 5 }, desc = 'Select Opencode session tab 5' },
-          -- ['<leader>o6'] = { 'select_session_tab', { 6 }, desc = 'Select Opencode session tab 6' },
-          -- ['<leader>o7'] = { 'select_session_tab', { 7 }, desc = 'Select Opencode session tab 7' },
-          -- ['<leader>o8'] = { 'select_session_tab', { 8 }, desc = 'Select Opencode session tab 8' },
-          -- ['<leader>o9'] = { 'select_session_tab', { 9 }, desc = 'Select Opencode session tab 9' },
+          ['<leader>aTn'] = { 'open_session_tab', desc = 'AI/[A]gentic/OpenCode: [T]ab: Open [N]ew session tab' },
+          ['<leader>aT<C-PageUp>'] = { 'prev_session_tab', desc = 'AI/[A]gentic/OpenCode: [T]ab: Previous session tab' },
+          ['<leader>aT<C-PageDown>'] = { 'next_session_tab', desc = 'AI/[A]gentic/OpenCode: [T]ab: Next session tab' },
+          ['<leader>saT'] = { 'select_session_tab', desc = '[S]eacrh AI/[A]gentic/OpenCode session [T]ab' },
+          ['<leader>aT1'] = { 'select_session_tab', { 1 }, desc = 'AI/[A]gentic/OpenCode: [T]ab: Select session tab 1' },
+          ['<leader>aT2'] = { 'select_session_tab', { 2 }, desc = 'AI/[A]gentic/OpenCode: [T]ab: Select session tab 2' },
+          ['<leader>aT3'] = { 'select_session_tab', { 3 }, desc = 'AI/[A]gentic/OpenCode: [T]ab: Select session tab 3' },
+          ['<leader>aT4'] = { 'select_session_tab', { 4 }, desc = 'AI/[A]gentic/OpenCode: [T]ab: Select session tab 4' },
+          ['<leader>aT5'] = { 'select_session_tab', { 5 }, desc = 'AI/[A]gentic/OpenCode: [T]ab: Select session tab 5' },
+          ['<leader>aT6'] = { 'select_session_tab', { 6 }, desc = 'AI/[A]gentic/OpenCode: [T]ab: Select session tab 6' },
+          ['<leader>aT7'] = { 'select_session_tab', { 7 }, desc = 'AI/[A]gentic/OpenCode: [T]ab: Select session tab 7' },
+          ['<leader>aT8'] = { 'select_session_tab', { 8 }, desc = 'AI/[A]gentic/OpenCode: [T]ab: Select session tab 8' },
+          ['<leader>aT9'] = { 'select_session_tab', { 9 }, desc = 'AI/[A]gentic/OpenCode: [T]ab: Select session tab 9' },
+          ['<leader>aTq'] = { 'close_session_tab', desc = 'AI/[A]gentic/OpenCode: [T]ab: [Q]uit session tab' },
           -- ['<leader>oh'] = { 'select_history', desc = 'Select from history' },
-          -- ['<leader>oQ'] = { 'close_session_tab', desc = 'Close current Opencode session tab' },
+          -- ['<leader>aT'] = { 'timeline', desc = 'AI/[A]gentic/OpenCode: [T]imeline picker', mode = 'n' }, -- Display timeline picker to navigate/undo/redo/fork messages
           -- ['<leader>oS'] = { 'navigate_session_tree', { 'child', 'picker' }, desc = 'Select child session' },
           -- ['<leader>oP'] = { 'navigate_session_tree', { 'parent' }, desc = 'Go to parent session' },
           -- ['<leader>oB'] = { 'navigate_session_tree', { 'sibling', 'picker' }, desc = 'Select sibling session' },
@@ -124,7 +125,6 @@ return {
           ['<leader>aA'] = { function() vim.cmd[[ Opencode agent select ]] end, desc = 'AI/[A]gentic/OpenCode: select [A]gent' },
           ['<leader>aC'] = { function() vim.api.nvim_command('edit ~/.config/opencode/opencode.jsonc') end, desc = 'AI/[A]gentic/OpenCode: edit OpenCode [C]onfig' },
           ['<leader>aR'] = { 'rename_session', desc = 'AI/[A]gentic/OpenCode: [R]ename OpenCode session', mode = 'n' }, -- Rename current session
-          ['<leader>aT'] = { 'timeline', desc = 'AI/[A]gentic/OpenCode: [T]imeline picker', mode = 'n' }, -- Display timeline picker to navigate/undo/redo/fork messages
           ['<leader>a[d'] = { 'diff_prev', desc = 'AI/[A]gentic/OpenCode: previous diff', mode = 'n' }, -- Navigate to previous file diff
           ['<leader>a]d'] = { 'diff_next', desc = 'AI/[A]gentic/OpenCode: next diff', mode = 'n' }, -- Navigate to next file diff
           ['<leader>ac'] = { 'diff_close', desc = 'AI/[A]gentic/OpenCode: [C]lose diff view', mode = 'n' }, -- Close diff view tab and return to normal editing
