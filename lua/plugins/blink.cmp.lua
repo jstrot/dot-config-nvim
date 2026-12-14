@@ -3,7 +3,6 @@ local blink_version =
   (vim.fn.has('nvim-0.12.0') == 1 and 2)
   or (vim.fn.has('nvim-0.10.0') == 1 and 1)
   or nil
-blink_version = 1
 
 return {
   {
